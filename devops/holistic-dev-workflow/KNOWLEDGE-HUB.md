@@ -1,6 +1,6 @@
 ## Cross-Project Knowledge Hub
 
-> Stand: 2026-12-08 06:23 UTC (Rotation: f3k + kpt; letzte Vollprüfung 2026-10-27). Dieser Hub hält **nur noch Wissen, das über den Tag hinaus gilt**: Kategorien, Muster und Regeln.
+> Stand: 2026-12-10 23:17 UTC (Rotation: kpt + jan-assistant; letzte Vollpruefung 2026-10-27). Dieser Hub haelt **nur noch Wissen, das ueber den Tag hinaus gilt**: Kategorien, Muster und Regeln.
 > Keine Board-Zählungen, keine Disk- oder DB-Messwerte, keine Lauf-Protokolle mehr. Solche Snapshots veralten innerhalb von Stunden und gehören in ein Log.
 > Die bisherigen Läufe sind in der Git-Historie erhalten (Stand vor der Bereinigung: `26a8a57`).
 
@@ -10,6 +10,35 @@
 ### process_insights (Prozessverbesserungen)
 
 *Erkenntnisse aus Produkt-Aktivität, Workflow-Optimierungen und Lessons Learned.*
+
+**2026-12-10 23:17 (Rotation kpt + jan-assistant):**
+- **Smoke-Ueberlappungen sind systematisch Falsch-positive (zweifach bestaetigt):** Der Box-Overlap-Melder meldete am 09.12. und am 10.12. je 13 Ueberlagerungen; beide Male live auf kpt-staging gegengeprueft → durchweg H2/H3-Messartefakte (ausgeblendete Desktop-Sidebar, Inline-Union ohne Glyphenkontakt). **Regel:** Box-Overlap-Meldungen erst nach Live-Pruefung als Bug anlegen; der Melder liefert keine belastbaren Layout-Befunde.
+- **Zielbild-Reviews laufen perspektivisch parallel, nicht sequenziell:** Das „Heute"-Zielbild (IA-HEUTE-2026-12) wurde am selben Tag aus zwei Sichten geprueft — ME/CFS-Patientensicht (design_review) und Schmerzpatienten-Perspektive — jeweils als eigener Artefakt unter `docs/reviews/ia-heute-2026-12/`. **Regel:** Pro Sicht ein eigener Board-Eintrag; parallele Reviews erzeugen Abdeckungsluecken (psychologische Sicht noch offen) → Abschluss erst nach vollstaendiger Sicht-Abdeckung.
+- **Reifegrad 5 startet mit Specs, nicht mit Code:** Labor/Termin (S5-Q3a) und lernende Kosten/PEM-Last (S5-Q4a) liegen als Datenmodell-Spezifikation vor; Analytics-Prototypen werden default-off per Feature-Flag ausgeliefert (Kill-Switch `learned_costs_enabled`, fehlende Zeile = disabled). **Regel:** Neue KPT-Features zuerst als Spec mit Datenmodell; Analytics-Prototypen immer flag-gated ausliefern.
+- **PEM-Last wirkt verzoegert, nicht sofort:** Lernende Kosten (Spoons/h, Pulsschwelle bpm) aus `feedback_checkins`; PEM-Last als Penalty im 24–72-h-Fenster (ForecastCrashEvent), Carryover ueber `max_deduct_active` konservativ 0.5–1.5x. **Regel:** Energie-/Kostenmodelle brauchen ein explizites Lag-Fenster, sonst wird der Crash selbst als Baseline verrechnet.
+- **Inhaltslose Board-Eintraege verfaelschen jede Zaehlung:** Zwei Leer-Eintraege (‚ping' -> abgelehnt, ‚probe' -> `idee`) belegen, dass Test-Eintraege im Board bleiben. **Regel:** Vor Board-Zaehlungen und Trendanalysen Eintraege ohne Artefakt/Description filtern.
+- **Altbestand waechst trotz hohem Fix-Tempo:** Die Finding->Fix-am-selben-Tag-Schleife erreicht den KPT-Altbestand (>30 Tage offen) weiterhin nicht; er steigt. **Regel:** Tages-Fixloops und Altbestand-Abarbeitung getrennt budgetieren, sonst zaehlt Schnelligkeit als Fortschritt.
+- **Weitere Boards unveraendert bzw. dormant:** jan-assistant (Beleg-Freigabe, kognitive Testmodule) ohne Bewegung seit 03.12.; crypto-max und f3k zuletzt im November. **orchestrator weiterhin nicht ueber die Hub-API erreichbar** → Board-Rotation nur auf existierende Projekte legen; leere Boards nach 3 bestaetigten Nullen aus der Rotation nehmen.
+**2026-12-09 16:39 (Rotation kpt + orchestrator):**
+- **KPT-Board weiter aktiv (919, +7 ggü. 10:31).** i18n-Trio des Vormittags inzwischen **erledigt}: #982 (i18n-Key-Fallback Website+Dashboard), #983 (Chromium-Env/Fontconfig in allen Playwright-Screenshots), #984 (DE-Schweizer-ss im i18n-Prüfskript)** — Vormittags-Findings, noch am selben Tag fixiert (schnelle Turnaround-Schleife). Ebenfalls erledigt: #981 ME/CFS-Patienten-Review ERFASSUNG-V2 eingearbeitet.
+- **Nachmittags: Review-Welle läuft weiter.** #985 „Review: KPT-UI-Smoke 2026-12-09" (12:59) → `recherche`; #986 „Review: ERFASSUNG-V2 Symptomerfassung (Konzept+Mockup)" (13:17) → `recherche`. #980 ERFASSUNG-V2 Konzept bleibt in `umsetzung`. Telethema unverändert: **tägliche UI-Smoke-Schleife + ERFASSUNG-V2-Design-Review** parallel.
+- **orchestrator: weiterhin 0 Einträge** auf der Projekte-Hub-API (6. Bestätigung seit Okt.) — Lücke ungelöst, hängt an fehlendem Board-Zugang über die API.
+
+**2026-12-09 10:31 (Rotation kpt + orchestrator):**
+- **KPT-Board wieder aktiv (Tagesanstieg):** 5 neue Einträge (4× `idee`, 1× `design_review`) — erste Bewegung seit 08:00. Themen: Symptomerfassung V2 (#980/#981), i18n-Key-Vollständigkeit (#982/#983/#984). Kein Phasenwechsel bei Alt-Einträgen.
+- **Neue Phase `design_review` produktiv:** #980 (ERFASSUNG-V2 Konzept) ist der erste Eintrag, der ein Konzeptdokument + Design-Tokens + Mockup-Satz statt eines Bug-Findings trägt. Phase ist damit mehr als ein Sammelbecken für Reviews.
+- **orchestrator: unverändert 0 Einträge** auf der Projekte-Hub-API (5. Bestätigung seit Okt.) — Lücke ungelöst; Board-Status nur über Repo.
+
+**2026-12-09 04:30 (Rotation kpt + jan-assistant; crypto-max/f3k Dormant-Check):**
+- **Alle Boards ruhend:** Seit 2026-12-08 09:29 (#979 UI-Smoke-Review erledigt) kein neuer Eintrag und kein Phasenwechsel auf keinem Board. kpt 912 stabil (erledigt 303), jan-assistant 31, crypto-max 5, f3k 2 — unverändert.
+- **Altbestand steigt leicht:** KPT offen 513, davon **398 >30 Tage** (12-08: 394). Trend bestätigt sich, keine neue Ursache.
+- Tägliche Smoke-Kette intakt (#979 = 12-08); ein 12-09-Review fehlt um 05:30 CEST noch, Zeitfenster aber offen — kein Bruch. Offene Kette unverändert: #972 (freigabe, Review-Dok auf origin), #973/#974 (file://-Messfalle + Smoke-Tool-Fix, M1/M2).
+
+**2026-12-08 12:45 (Rotation orchestrator + jan-assistant + kpt):**
+- **kpt 911→912 (+1):** #979 „Review: UI-Smoke KPT-Staging 2026-12-08" erledigt (09:29) — tägliche Smoke-Schleife läuft planmässig durch, **keine neuen offenen Findings** heute. Offene Kette bleibt: #972 (freigabe — Review-Dok auf origin fehlt), #973 M1 / #974 M2 (Smoke-Tool-Fix) weiter in umsetzung.
+- **orchestrator: weiterhin 0 Einträge** auf der API (4. Bestätigung seit Okt.) — Lücke unverändert, Board-Daten nur über Repo.
+- **jan-assistant: unverändert 31** (28 erledigt; offen nur #962 kognitive Testmodule + #725 Belege-Freigabe). Keine neuen Insights.
+
 
 **2026-12-07 23:50 (Rotation kpt → orchestrator → f3k):**
 - **kpt 902→911 (+9):** Neue Phase **testing** (2 Einträge) — „Engpass Pipeline" (offene Befunde) greift teilweise: testing-Phase wird jetzt aktiv befüllt.
@@ -137,6 +166,22 @@
 - **Feedback Param Validation (COMPLETE):** commits `e087abf`, `cb12b11`
 - **i18n 9-Sprachen (STABIL):** strings.xml 335 Zeilen — DE/EN/FR/ES/IT ja/nl/pt/zh-CN
 
+#### KPT Web/App: i18n-Keys & Screenshot-Harness
+- **KEY-Fallback-Falle (wiederkehrend):** Fehlende Übersetzungen erschienen als **roher Key-String** (`nav_features`), weil Loader (`lang.js`, `dashboard/index.html`) den Key selbst zurückgaben. Muster: Fallback-Kette **aktuelle Sprache → en → de**, nie roher Key.
+- **Vollständigkeits-Prüfung:** `tools/check-i18n-keys.py` (Exit 1 bei Lücken) — Referenz = Vereinigung aller Sprachen. Referenzbestände: Website-i18n 86 Keys, `dashboard/i18n` 226 Keys, `expo-app/src/i18n` 679 Keys (de/en). Registriert als `make check-i18n` bzw. `npm run check:i18n` — läuft bisher **nur manuell**, Pipeline-Eintrag ist offen.
+- **Schweizer Schreibweise (DE):** `ss` statt `ß` — im Prüfskript automatisierbar, im Review manuell geprüft.
+- **Chromium im Container (2 Voraussetzungen, beide Pflicht):**
+  1. `LD_LIBRARY_PATH` auf chrome-libs (libnspr4/libnss3) + pango → sonst **Exit 127** (Chromium startet nicht).
+  2. `FONTCONFIG_PATH`/`FONTCONFIG_FILE` auf `/workspace/runtimes/fonts` → ohne Fontconfig **SIGABRT (Exit 134)** beim Rendern von CJK-Seiten.
+  Ursache der früheren Chromium-Abstürze war damit **nicht der Seiteninhalt**, sondern die Container-Umgebung. Beide Settings in `tools/shoot_i18n_390.py` fest verdrahtet; für alle weiteren Playwright-Screenshot-Skripte (z. B. `tools/shoot_dashboard.py`) noch zu übernehmen.
+- **Screening-Stichprobe:** 390 px für ja/pt auf Startseite + Dashboard, Screenshots committed — Sichtprüfung statt nur Key-Counts.
+
+#### KPT Symptomerfassung: UX-Messung & Patientensicht
+- **Tap-/Zeit-Budget als Messgrösse:** Ist-Messung (Web 390px, de-CH) voller Tageseintrag **14 Taps / 12,4 s / 4,23 Bildschirmhöhen**. Zielwerte: voller Eintrag ≤8 Taps / ≤20 s, Crash-Modus ≤2 Taps, Nachtrag ≤3 Taps.
+- **PEM muss in der Symptomliste stehen** — der gravierendste Befund aus der ME/CFS-Patienten-Review. Energie-Skala 1–10 ist zu fein.
+- **Formular-Tricks:** eingeklappte Zeilen wirken wie Pflichtfelder → Vorbelegung nutzen; Crash-Modus braucht sichtbare Sprach-Notiz; Desktop-Spalten-Gewichtung der Crash-Karte zurücknehmen.
+- **Artefakt-Kette:** Konzept-Doc + gemeinsame Design-Tokens (App + Web in einer JSON) + Mockup-Set pro Variante — Konzeptphase trägt also bereits messbare Zielwerte und Review-Stimmen.
+
 #### Cross-Product Patterns
 - **Subagent Pattern:** Fresh context per task + 2-stage review
 - **Cron-Pfad-Lookup:** `/workspace/Github/<product>/` als authoritative path
@@ -164,6 +209,10 @@
 - **Architecture:** Model sync + log analyzer + map tile downloader + flight summarizer
 - **Status:** Active, PR #122 merged (backend-client-separation), 110 py files
 
+#### KPT Reifegrad 5: Spec-first + Flag-Gating
+- **Spec-first:** Labor/Termin (S5-Q3a) und lernende Kosten/PEM-Last (S5-Q4a) werden als Datenmodell-Spec (`docs/spec/`, `docs/reviews/data-science/`) festgeschrieben, bevor Code entsteht — Review-Dokument ist das Lieferartefakt, kein Diff.
+- **Flag-Gating:** Analytics-Prototypen default-off per Kill-Switch (`learned_costs_enabled`; fehlende Zeile = disabled) statt env- oder config-abhaengigem Rollout.
+- **Lag-Fenster statt Sofortwirkung:** Belastung wirkt ueber ein explizites Zeitfenster (PEM-Last 24–72 h) mit Carryover-Korrektur (`max_deduct_active`, konservativ 0.5–1.5x) statt sofortiger Verrechnung.
 ### risk_patterns (Risikomuster)
 
 Risk | Produkt | Level | Lösung |
@@ -221,5 +270,8 @@ Diese Punkte gelten, bis sie behoben oder ersetzt sind. Bei Änderung bitte den 
 
 - **Skill-Zuordnung auf dem KPT-Board:** 245 von 605 Einträgen zeigen auf Skills, die es nicht gibt (28 Namen). Einige Zuordnungen nennen Kategorien oder Profile statt Skills (`research`, `qa`, `devops`, `scrum-master`). Vor jeder Routing-Aussage gegen die Skill-Liste auf Platte prüfen.
 - **Engpass Pipeline:** `testing` hat nur wenige Einträge, `freigabe` sammelt Bug-Findings und keine Release-Kandidaten. `freigabe` ist deshalb kein Zeichen für ein volles Board.
+- **i18n-Key-Lücken sind still:** Ohne Pipeline-Eintrag für `check-i18n-keys.py` kommen Lücken lautlos zurück (Stand 12-09: beide Repos prüfen manuell, GitHub Actions sind aus). Roh-Key-Fallback maskiert Lücken zusätzlich — Fallback-Kette auf en/de ist die Ursache, nicht die Lösung.
+- **Chromium-Container-Abstürze sind Umgebungs-, keine Inhalts-Bugs:** SIGABRT/Exit 134 bei CJK-Seiten kommt von fehlendem Fontconfig. Wer Chromium-Skripte neu schreibt, muss `LD_LIBRARY_PATH` **und** `FONTCONFIG_PATH` setzen, sonst diagnostiziert man den falschen Fehler.
+- **Energie-Skalen-Design:** 1–10 ist für ME/CFS-Patient:innen zu fein; PEM fehlt in der Symptomliste — Symptomlisten immer gegen die Kern-Pathologie prüfen, nicht nur UI-politisch.
 - **Wartet auf Eingabe:** Board jan-assistant, Eintrag #615 (ARD-Radiotext). Es fehlen vier Inhaltsparameter vom Nutzer. Kein automatischer Übergang.
 
