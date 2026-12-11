@@ -271,6 +271,12 @@ When KNOWLEDGE-HUB.md reports feature branch divergence, load `references/featur
 - **`phase` and `item_type` are orthogonal axes; `item_type` is an intake default, not a triage signal (2026-11-06 03:22).** Across all 727 board entries `phase='idee'` is now **0** (the old Sammelbecken is drained; #705/#723 sit on `live`), while `item_type='idee'` is the default for **521 entries (72 %)**. Rule: triage only via `phase` + `skill_assigned` + artefact reference; use `item_type` only as an intake/origin marker, never as a statement about work state or priority.
 - **The Hub writes its own run-log into the board it measures — subtract self-logs from board counts (2026-11-06 03:22).** 7 of 22 jan-assistant entries are Hub self-protocols (IDs 616, 707, 715, 717, 722, 729, 743, title prefix "Knowledge Hub"). Rule: when reporting board sizes, subtract self-logs and list their IDs; otherwise the observed board grows measurably through the observation itself and ID-based counts are not comparable across runs.
 
+## Board-Rotation und Zaehl-Hygiene (2026-12-10)
+
+- **Rotation nur auf existierende Projekte:** Die Hub-API fuehrt nur die Projekte, die dort tatsaechlich angelegt sind. Abgelaufene Rotationseintraege (z. B. `orchestrator`) liefern still `count: 0` — das sieht wie ein ruhendes Board aus, ist aber ein API-Zugriffsproblem. Nach drei bestaetigten Nullen aus der Rotation nehmen und stattdessen ein lebendes Board waehlen.
+- **Vor jeder Board-Zaehlung Leer-Eintraege filtern:** Test-Eintraege ohne Artefakt/Description (z. B. `ping`, `probe`) bleiben im Board und verbiegen Counts, Phasen-Verteilungen und Trend-Aussagen. Deskription- oder Artefaktfilter anwenden, bevor eine Zahl im Hub steht.
+- **Inhalt vor Form:** Ein Hub-Eintrag soll eine *Regel* oder ein *Muster* transportieren, nicht den Tagesstand. Zaehlungen, die in Tagen veralten, gehoeren ins Log, nicht in den Hub.
+
 ## Related Skills
 - `references/projekte-hub-api-fetch.md` — Board-Daten aus der Projekte-Hub-REST-API holen (TLS-Chain-Extraction, cron-tauglich); **leere `kanban.db` ≠ leeres Board**
 - `references/staging-fault-signature-disambiguation.md` — HTTP 000 = Timeout, nicht Netzwerkfehler; ein 500-Signal kann mehrere Ursachen haben (Jinja2-Template-Fehler vs. DB-Lock-Pool-Blockierung)
