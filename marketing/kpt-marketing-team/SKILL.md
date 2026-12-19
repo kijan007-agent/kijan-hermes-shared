@@ -41,6 +41,7 @@ Einstieg für jede Marketing-Aufgabe im Profil `marketing`. Verteilt die Arbeit 
 3. **Review-Runde (Pflicht vor Abgabe)**: je 2–4 Stichpunkte aus Sicht `me-cfs-patient`, `schmerzpatient`, `projektarbeiter`, `arzt` (fachlich korrekt, keine Heilversprechen), `psychologischer-berater` (Sprache entlastend, nicht beschämend). Befunde einarbeiten, Review-Tabelle ins Ergebnis.
 4. `marketing-compliance` prüft, `marketing-director` gibt frei.
 5. Ablage und Worklog wie in den Leitplanken.
+6. Nach jedem Push den Haupt-Checkout aktualisieren (`git -C /workspace/Github/KijanPersonalTracker/kpt-marketing pull -q --ff-only origin dev`): der Projekte-Hub zeigt `kampagnen/*/` (Markdown) und die Export-PDFs aus diesem Checkout unter „Dokumente“. PDFs dafür < 5 MB.
 
 ## KPT-Leitplanken (gelten für jede Rolle)
 - Grundlage: `kpt-marketing/konzept/kpt-kampagnen-briefing.md` (Zielgruppe, Tonalität, Motive). Vor jeder Arbeit lesen.
