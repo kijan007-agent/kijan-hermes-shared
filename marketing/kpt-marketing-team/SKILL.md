@@ -21,6 +21,7 @@ Einstieg für jede Marketing-Aufgabe im Profil `marketing`. Verteilt die Arbeit 
 | `grafikspezialist` | Reinzeichnung, Formate, Druck/Export, Icons, Infografiken |
 | `animationsspezialist` | Motion, Produktvideos, Lottie, reizarme Animation |
 | `photograph` | Shotlist, Licht, Models/Locations, Bildrechte |
+| `ki-studio` | Bildproduktion über KI-Studio-API (Personas, Szenen, Render, geprüfte Assets) |
 | `web-editor` | Website-/Landingpage-Inhalte, CMS, SEO-Basis |
 | `marketing-writer` | Claims, Kampagnentexte, Store-Texte, Blog |
 | `uebersetzer-sprachspezialist` | Übersetzung/Lokalisierung (de-CH, de-DE, fr, it, en, …) |
