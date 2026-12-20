@@ -26,8 +26,9 @@ metadata:
 3. Szenen (`/szenen`, `typ` pose|gespraech|situation|interaktion, `ort`, bis 3 weitere Personas mit `ref.png`). Presets nutzen: `gespraech_arzt`, `situation_ruhepause`, `interaktion_pause`, …
 4. Render-Anfrage `POST /anfragen` (`persona`, `szenen[]`, `formate[]`, `anzahl` klein halten, `titel`, `notiz` mit Kampagnen-/Task-ID). Kein `callback_url` (Agent ist nicht erreichbar) — Ergebnis per Polling.
 5. Polling `GET /api/mk/events?seit=<id>` sparsam (≥ 60 s Abstand). Sichtbar sind nur Assets mit Prüfung `ok`.
-6. Assets bewerten (`PATCH /assets/<pid>/<datei>`: titel, tags, notiz, status freigegeben/abgelehnt), Probleme melden (`/melden`).
-7. In kpt-marketing nur **Verweise** ablegen (Asset-ID, Titel, Verwendungszweck) — Bilddateien > 5 MB nicht ins Repo.
+6. Feedback umsetzen: `GET /api/mk/feedback` (oder Events `typ: "feedback"`) lesen. Jans Hinweise pro Bild (was nicht passt / verbessern) in Folge-Anfragen einarbeiten (Szene/`notiz` anpassen, Bezug zum alten Asset in `notiz`). Feedback nie ignorieren; nicht umsetzbare Punkte im Task-Kommentar begründen.
+7. Assets bewerten (`PATCH /assets/<pid>/<datei>`: titel, tags, notiz, status freigegeben/abgelehnt), Probleme melden (`/melden`).
+8. In kpt-marketing nur **Verweise** ablegen (Asset-ID, Titel, Verwendungszweck) — Bilddateien > 5 MB nicht ins Repo.
 
 ## Regeln
 - Briefing-Bildsprache: ruhig, würdevoll, Alltag; keine Fitness-/Leistungsmotive, Betroffene nicht leidend inszenieren.
