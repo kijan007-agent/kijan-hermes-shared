@@ -35,4 +35,7 @@ metadata:
 - **KI-Kennzeichnung**: jedes verwendete Bild als KI-generiert kennzeichnen (Bildunterschrift/Alt-Text/Impressum).
 - Nur Assets mit Prüfung `ok` verwenden. Keine Umgehung von Sperren oder Prüf-Gate.
 - Keine echten Personen nachbilden, keine Marken-Logos prominent.
+- **Sportuhr im Bild:** immer eine runde Garmin Fenix oder Epix mit dem KPT-Hauptscreen auf dem Display. Dafür `kpt-marketing/assets/geraet/kpt-hauptscreen-rund-454.png` als Inhalt hochladen und per `einblendung` Typ `screen` (`quad` = Displayecken, `ref: true`) einsetzen. Keine erfundenen Uhr-Oberflächen, keine eckigen Uhren.
+- **Dokumente im Bild:** nur Dokumente mit Gesundheitskontext (Symptomtagebuch, KPT-Bericht, Arztbericht, Befund, Medikationsplan). Keine Rechnungen, Verträge oder Bürounterlagen. In Szenentext oder `notiz` ausdrücklich verlangen.
+- Bilder, die gegen diese Regeln verstossen, nicht verwenden. Neu anfragen.
 - Render-Last gering halten: erst 1–2 Testbilder je Szene, dann Varianten.
